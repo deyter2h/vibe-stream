@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mini Stream</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="layout">
+      <section class="panel">
+        <h1>Mini Stream</h1>
+        <p>
+          Minimal streaming prototype with browser tab audio on top of Node.js,
+          WebSocket signaling and WebRTC.
+        </p>
+      </section>
+
+      <section class="panel">
+        <h2>Broadcaster</h2>
+        <p>
+          Click start, then choose a browser tab and enable
+          <strong>Share tab audio</strong>.
+        </p>
+        <div class="actions">
+          <button id="startBroadcast">Start broadcast</button>
+          <button id="stopBroadcast" disabled>Stop</button>
+        </div>
+        <video id="localVideo" autoplay muted playsinline></video>
+      </section>
+
+      <section class="panel">
+        <h2>Viewer</h2>
+        <p>Join as viewer to receive the stream.</p>
+        <div class="actions">
+          <button id="startViewer">Join stream</button>
+          <button id="stopViewer" disabled>Leave</button>
+        </div>
+        <video id="remoteVideo" autoplay playsinline controls></video>
+      </section>
+
+      <section class="panel">
+        <h2>Status</h2>
+        <div id="status" class="status">Idle</div>
+        <div class="status-grid">
+          <div class="status-card">
+            <span class="label">Role</span>
+            <strong id="roleStatus">Not selected</strong>
+          </div>
+          <div class="status-card">
+            <span class="label">Socket</span>
+            <strong id="socketStatus">Disconnected</strong>
+          </div>
+          <div class="status-card">
+            <span class="label">WebRTC</span>
+            <strong id="rtcStatus">Idle</strong>
+          </div>
+          <div class="status-card">
+            <span class="label">Broadcaster</span>
+            <strong id="broadcasterStatus">Offline</strong>
+          </div>
+          <div class="status-card">
+            <span class="label">Viewers</span>
+            <strong id="viewersStatus">0</strong>
+          </div>
+          <div class="status-card">
+            <span class="label">Signal traffic</span>
+            <strong id="signalStatus">0 messages</strong>
+          </div>
+          <div class="status-card">
+            <span class="label">Media</span>
+            <strong id="mediaStatus">No stream</strong>
+          </div>
+          <div class="status-card">
+            <span class="label">Ping</span>
+            <strong id="pingStatus">n/a</strong>
+          </div>
+          <div class="status-card status-card-wide">
+            <span class="label">Last error</span>
+            <strong id="errorStatus">None</strong>
+          </div>
+        </div>
+        <pre id="log" class="log"></pre>
+      </section>
+    </main>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>
